@@ -1,39 +1,46 @@
 # code-review-report-skill
 
-Code Review Report 技能的 npx 安装包。技能本体是单文件 `skills/code-review-report/SKILL.md`：审查 git 改动后生成一份自包含的 `code-review-report.html`（Witchcore / 夜间历书风格），从 `file://` 直接打开即可阅读与筛选。
+Code Review Report 技能：审查 git 改动并生成单文件、离线可读的 HTML 审查报告（Witchcore / 夜间历书风格）。技能本体是单文件 `skills/code-review-report/SKILL.md`，生成 `code-review-report.html` 后从 `file://` 直接打开即可阅读与筛选。
 
 ## 环境要求
 
 - Node.js >= 18（需要 `node`、`npx`）
-- 通过 GitHub 匿名安装时需要能访问 git；目标仓库需为公开仓库
+- 可访问 GitHub 的 git 环境
+- 目标仓库需为公开仓库
 
 ## 安装
 
-默认安装到 `~/.agents/skills`（Windows 为 `%USERPROFILE%\.agents\skills`）下的 `code-review-report/SKILL.md`：
+通过标准的 [skills CLI](https://skills.sh/) 安装：
 
 ```bash
-npx -y github:cr7hibiki/code-review-report-skill
-# 等价写法
-npx -y github:cr7hibiki/code-review-report-skill install
+npx -y skills add cr7hibiki/code-review-report-skill
 ```
 
-安装到自定义 skills 根目录：
+默认安装到当前项目的 `.agents/skills/code-review-report/SKILL.md`，并按检测到的 Agent 在对应目录创建软链接或副本（例如 `.claude/skills/code-review-report`）。仓库只有一个技能，会自动选中 `code-review-report`。
+
+非交互 / 项目级安装（已验证）：
 
 ```bash
-npx -y github:cr7hibiki/code-review-report-skill install --target "C:\Users\you\.agents\skills"
+npx -y skills add cr7hibiki/code-review-report-skill --project --yes --copy --no-lockfile --no-telemetry
 ```
 
-CLI 行为：
+用户级（全局）安装：
 
-- 目标文件不存在时写入，并提示「已安装」。
-- 目标文件存在且内容相同，提示「已是最新」，不重复写盘。
-- 目标文件存在但内容不同，覆盖并提示「已更新」。
-- 全程无交互提示；输出绝对目标路径。
-- `--help` / `-h` 查看帮助，`--version` / `-v` 查看版本；未知参数打印用法到 stderr 并以退出码 1 结束。
+```bash
+npx -y skills add cr7hibiki/code-review-report-skill --global --yes
+```
 
-## 手动安装
+常用选项：
 
-单个文件即可运行，不依赖脚本或网络资源：
+- `-p, --project`：安装到当前项目；`-g, --global`：安装到用户级目录（如 `~/.agents/skills`、`~/.claude/skills`）
+- `-s, --skill code-review-report`：指定技能（单技能仓库可省略）
+- `-a, --agent claude-code`：指定目标 Agent（可用 `'*'` 表示全部）
+- `-y, --yes`：跳过确认提示；`--copy`：复制文件而非软链接
+- `--no-lockfile`：不写 `skills-lock.json`；`--no-telemetry`：关闭遥测
+
+交互终端下会提示选择 Agent 等选项；加上 `-y` 及上述范围/Agent 选项可非交互执行。
+
+手动安装（不依赖 CLI）：
 
 1. 复制 `skills/code-review-report/SKILL.md` 到 `<skills-root>/code-review-report/SKILL.md`。
 2. 或解压 `dist/code-review-report.skill`（zip 包，内含 `code-review-report/SKILL.md`）到 skills 根目录。
@@ -52,21 +59,12 @@ CLI 行为：
 
 ```text
 .
-├─ bin/cli.js                          # npx 入口：复制技能文件到目标目录
 ├─ skills/code-review-report/SKILL.md  # 技能本体（单文件，含审查规范与 HTML 骨架）
 ├─ dist/code-review-report.skill       # 单文件 zip 分发包
-├─ test/cli.test.js                    # CLI 测试（node:test，无外部依赖）
-├─ package.json
 ├─ README.md
 └─ .gitignore
 ```
 
-本地校验：
-
-```bash
-npm test
-node bin/cli.js --help
-node bin/cli.js install --target <临时目录>
-```
-
 `code-review-report-workspace/` 是本地临时工作区，已被 `.gitignore` 忽略。
+
+> `skills` CLI（`npx -y skills add ...`）是本仓库的标准安装方式。
