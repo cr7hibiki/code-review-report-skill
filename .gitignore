@@ -1,0 +1,4 @@
+node_modules/
+code-review-report-workspace/
+*.tgz
+.DS_Store
