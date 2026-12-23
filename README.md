@@ -1,6 +1,6 @@
 # code-review-report-skill
 
-Code Review Report 技能：审查 git 改动并生成单文件、离线可读的 HTML 审查报告（Witchcore / 夜间历书风格）。技能本体是单文件 `skills/code-review-report/SKILL.md`，生成 `code-review-report.html` 后从 `file://` 直接打开即可阅读与筛选。
+Code Review Report 技能：审查 git 改动并生成单文件、离线可读的 HTML 审查报告（瑞士国际主义 / Swiss International Style 网格排版）。技能本体是单文件 `skills/code-review-report/SKILL.md`，生成 `code-review-report.html` 后从 `file://` 直接打开即可阅读与筛选。
 
 ## 环境要求
 
